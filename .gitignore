@@ -1,0 +1,11 @@
+# Eric asks that puzzle text and inputs not be redistributed
+days/*/input*.txt
+days/*/puzzle.md
+# AoC session cookie
+.aoc/cookie
+# Claude's private solves (only after /solve) and the interaction log
+.aoc/private/
+.aoc/log.jsonl
+# machine-local Claude settings
+.claude/settings.local.json
+__pycache__/
