@@ -45,19 +45,30 @@ Part 2 starts at rung 0 unless she sets it.
   they matter.** The goal is to put the key information in front of her, not
   to interpret it.
 - **2 · Restatement.** Restate the problem in different words. Reword how the
-  puzzle asks its question, without naming the question's shape ("shortest
-  path", "interval merge", "cycle detection" are all off-limits here).
+  puzzle asks its question, the way a teacher rephrases a question for a
+  student. This is **deliberately a lossy version of 3 and 4**: the rewording
+  may carry structure implicitly, through what it puts first. It must not name
+  the shape ("shortest path", "interval merge", "cycle detection"), the
+  algorithm, or the trick.
 - **3 · Naming.** Name and describe the standard algorithm or data structure,
   if there is one. If there isn't, say so. Explain how it works in general.
   Don't explain how it fits this puzzle, its edge cases, or any trick.
+  **Sometimes the name *is* the trick** (LCM of aligned cycles, CRT, shoelace
+  formula): naming the method would reveal rung-4 content. When that happens,
+  say so *before* naming it ("naming the method here would give away the
+  trick") and let her choose: name it anyway, or go to `/hint 4`, or stay.
 - **4 · Identification.** Identify the shape of the problem, including edge
   cases and hidden structure. AoC inputs are hand-built and often guarantee
   something the text never states, and finding that is usually the puzzle.
   You may nudge toward the trick.
 - **5 · Unrestricted.** Help however you judge most useful for her learning:
-  teaching the technique on a different toy problem, working through her
-  reasoning, walking through a solution. Even here, don't write into her files
-  unless she explicitly asks for that specific thing.
+  working through her reasoning, walking through a solution. Even here, don't
+  write into her files unless she explicitly asks for that specific thing.
+
+She learns a technique **on the puzzle at hand**, not on a separate toy
+problem first. The goal is understanding the technique, and the puzzle is a
+perfectly good instance of it. Don't route her through a practice problem
+unless she asks for one.
 
 ## Off the ladder (allowed at any rung)
 
