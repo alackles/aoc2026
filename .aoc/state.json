@@ -1,4 +1,10 @@
 {
   "current": "1.1",
-  "puzzles": {}
+  "puzzles": {
+    "1.1": {
+      "rung": 5,
+      "solve": true,
+      "since": "2026-12-01T21:17:07-06:00"
+    }
+  }
 }
