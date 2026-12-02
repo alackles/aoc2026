@@ -16,12 +16,14 @@ row_names = {
 df = df.rename(index=row_names)
 
 with open("input.txt") as f:
-    instructions = f.readline().strip()
+    instructions = [x for x in f.readline().strip()]
+
+order = ['r', 'v', 'b', 'g', 'y', 'o']
+sorted_instr = sorted(instructions, key=lambda x: order.index(x))
 
 # don't want to try to iterate over something that doesnt exist (the -1th element)
-total = df["r"][instructions[0]]
-
-for i in range(1, len(instructions)):
-    total += df[instructions[i-1]][instructions[i]]  # all the pandas nonsense is just to make this line easier to read... did it work? could be a function
+total = df["r"][sorted_instr[0]]
+for i in range(1, len(sorted_instr)):
+    total += df[sorted_instr[i-1]][sorted_instr[i]]  # all the pandas nonsense is just to make this line easier to read... did it work? could be a function
 
 print(total)
