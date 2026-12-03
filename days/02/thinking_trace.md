@@ -32,4 +32,10 @@ The problem here is it might not be robust to part 2, but, we'll see. We can alw
 
 it worked on toy input `vvvvvv`, so I tried on the full input but it didn't work. I'll try the other toy inputs now.
 
-Oh, something's flipped. `vbgyor` produces 10, but `roygbv` produces 31. Neither are quite right. `roygbv` should be 11 and `vbgyor` should be 30. I bet I'm doing it in the wrong order in the total call.
+Oh, something's flipped. `vbgyor` produces 10, but `roygbv` produces 31. Neither are quite right. `roygbv` should be 11 and `vbgyor` should be 30. I bet I'm doing it in the wrong order in the table call.
+
+# before attempting part 2
+
+Okay, that worked! Well, the new one seems like what it really needs is just to sort the input (r > o > y > g > b > v) and then run the program? Or, you could rewrite the whole program because this is kind of a different problem. it's: calculate how many r's and multiply by 6, then calculate how man o's...
+
+Wrong, the sort is (r, v, b, g, y, o). That's what produces the maximum distance each time because you have to traverse as much of the string as possible each time. So sort that way, multiply each of the "runs" by 6, and then add the distance between however many transitions there are? Or honestly just sort it and run the program again, which I'll probably do because it isn't that computationally more expensive since I already built all the other stuff. Time to figure out how to sort by keys. 
