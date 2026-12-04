@@ -88,3 +88,75 @@ offered: Σ k·k! for k = 1..n.
 **Pinned, now being discussed:** her first idea was to find the shortest
 stretch of `roygbvroygbv…` that contains the program as a subsequence. It's
 correct: it's subsequence matching, not LCS, and the table encodes it.
+
+## Day 3: squares at any rotation (observe vs. enumerate)
+
+**Part 1.** Fix the upper-left corner `(i, j)` and loop over side length k,
+checking `(i+k, j)`, `(i, j+k)` and `(i+k, j+k)`. She liked putting the bounds
+test first, `j+k < row_size and forest[i+k][j] == '#'`, so that `and`
+short-circuits before the index can go out of range.
+
+**Part 2: the model was in the trace before the code.** Her first reaction
+was "what the hell does ROTATED actually MEAN. Because those aren't squares
+anymore." Then, in `thinking_trace.md`, she worked out the right construction
+by hand: in the n-box `(0,0) (0,4) (4,0) (4,4)`, slide each corner one step
+along its side to get `(0,1) (1,4) (3,0) (4,3)`, and so on. Then she dropped
+it: "you can't recover the original n-square … it's moved before you see it."
+
+**The click:** the corners of the n-square don't have to be trees. Only the
+four cells you check do. The n-box is a loop variable, not something you look
+for on the map, the same as k in part 1, which she never saw either: she
+looped over it. The objection was about what can be **observed**. The fix was
+to **enumerate** instead.
+
+Ladder note: at rung 2 she got the problem restated as "only the four corners
+need to be trees; nothing else needs to be, including any point used to
+describe the square." That didn't land. At rung 5 the same fact, tied to her
+own part 1 loop ("you never saw k on the map"), did. *(Inference: what made
+the difference was connecting it to her own loop, not the wording of the
+fact.)*
+
+**The algebra, no picture needed.** A square is a start point p plus one
+side vector v = (dr, dc). The quarter-turn is the linear map
+`(dr, dc) → (dc, −dr)` in (row, col) coordinates; with complex coordinates it
+is multiplying by `-1j`. The corners are p, p+v, p+v+Rv, p+Rv.
+
+**Her final code is the standard count-once rule, reached on her own.** Her
+vectors are `(i, n-i)` for `i in range(n)`. That is every v with dr ≥ 0 and
+dc ≥ 1, where her box size is n = dr + dc. Each square has exactly one of
+its four side vectors in that half-open quadrant, so nothing is counted twice.
+That is exactly the restriction the private solver used. She got there by
+building up from the box picture, not from the textbook method.
+
+**Python trap she avoided:** `grid[r][c]` with a negative `c` doesn't fail,
+it wraps around to the far side of the row, and that can count squares that
+don't exist. Her `c[1] >= 0` check prevents it. A `set` of tree coordinates
+avoids the problem entirely: off-grid points just aren't in it.
+
+**Compared with the solver:** it loops over ordered pairs of trees, takes
+each pair as one side, and looks up the other two corners in a `set`. That's
+O(trees²), about 1.7M pairs. She loops over geometry instead (tree × n × i,
+about 10⁷). Both are fast enough. Looping over pairs wins when the grid is
+sparse; it was about 7% trees. Hidden structure in the input: the squares
+look planted (far more than random points would give), but there's nothing
+to exploit.
+
+**Pattern (inference, not yet confirmed by her):** day 2 was "noticed the
+structure, then enumerated instead." Day 3 is a different failure: she had a
+correct enumeration in coordinates and dropped it when a spatial intuition
+("it's hidden") outranked the algebra. She says she hates spatial problems.
+What might help: stay in coordinates and treat the picture as a check at the
+end, not the starting point.
+
+**Python, in passing:** a comprehension (`[list(l.strip()) for l in f]`)
+reads better than `map` unless you already have a named function to apply
+(`map(str.strip, f)`). A list of `str` already supports `grid[i][j]`, so
+`list(...)` per row isn't needed when the grid is never mutated.
+
+**Open / optional:**
+- The full 7×7 grid has 196 squares: Σ k·(7−k)² for k = 1..6. That is (box
+  size k) × (number of positions for that box) × (k offsets per box). It's
+  her shift model, counted by hand.
+- Tidying `part2.py`: the local `corners` list shadows the function of the
+  same name; unpacking `for _, (br, bc), (cr, cc), (dr, dc) in …` would
+  replace `corner[1][0]`; `col` is never used.
