@@ -96,25 +96,26 @@ checking `(i+k, j)`, `(i, j+k)` and `(i+k, j+k)`. She liked putting the bounds
 test first, `j+k < row_size and forest[i+k][j] == '#'`, so that `and`
 short-circuits before the index can go out of range.
 
-**Part 2: the model was in the trace before the code.** Her first reaction
-was "what the hell does ROTATED actually MEAN. Because those aren't squares
-anymore." Then, in `thinking_trace.md`, she worked out the right construction
-by hand: in the n-box `(0,0) (0,4) (4,0) (4,4)`, slide each corner one step
-along its side to get `(0,1) (1,4) (3,0) (4,3)`, and so on. Then she dropped
-it: "you can't recover the original n-square … it's moved before you see it."
+**Part 2: the picture without the mechanism.** Her first reaction was "what
+the hell does ROTATED actually MEAN. Because those aren't squares anymore."
+Then, in `thinking_trace.md`, she worked out the right geometric picture by
+hand: in the n-box `(0,0) (0,4) (4,0) (4,4)`, slide each corner one step
+along its side to get `(0,1) (1,4) (3,0) (4,3)`, and so on. She could see
+that the corners move, but didn't have a way to *generate* rotated corners
+from a loop — the shift picture was an observation, not an algorithm. Without
+the vector form `(a, b) → (b, -a)`, the shifts couldn't become code, and each
+rung of the ladder felt like further evidence the problem was intractable
+rather than confirmation she was close.
 
-**The click:** the corners of the n-square don't have to be trees. Only the
-four cells you check do. The n-box is a loop variable, not something you look
-for on the map, the same as k in part 1, which she never saw either: she
-looped over it. The objection was about what can be **observed**. The fix was
-to **enumerate** instead.
+**The click** was the vector rotation — the missing mechanism that turned the
+shift picture into an enumeration. At rung 5 it was presented tied to her own
+part 1 loop ("you never saw k on the map, you looped over it"). That anchor
+mattered: at rung 2, the abstract statement "only the four corners need to be
+trees" didn't land. The same fact connected to her own code did.
 
-Ladder note: at rung 2 she got the problem restated as "only the four corners
-need to be trees; nothing else needs to be, including any point used to
-describe the square." That didn't land. At rung 5 the same fact, tied to her
-own part 1 loop ("you never saw k on the map"), did. *(Inference: what made
-the difference was connecting it to her own loop, not the wording of the
-fact.)*
+What she confirmed: the trace had the geometric observation but not the
+algebraic mechanism. It wasn't "had it and dropped it"; it was "had half of
+it and didn't know what the other half was."
 
 **The algebra, no picture needed.** A square is a start point p plus one
 side vector v = (dr, dc). The quarter-turn is the linear map
@@ -141,12 +142,12 @@ sparse; it was about 7% trees. Hidden structure in the input: the squares
 look planted (far more than random points would give), but there's nothing
 to exploit.
 
-**Pattern (inference, not yet confirmed by her):** day 2 was "noticed the
-structure, then enumerated instead." Day 3 is a different failure: she had a
-correct enumeration in coordinates and dropped it when a spatial intuition
-("it's hidden") outranked the algebra. She says she hates spatial problems.
-What might help: stay in coordinates and treat the picture as a check at the
-end, not the starting point.
+**Pattern (confirmed):** day 2 was "noticed a collapsing structure, then
+enumerated instead of pushing to the formula." Day 3 is a different shape:
+the geometric picture was necessary but not sufficient — it needed an
+algebraic mechanism (the vector rotation) to become code. The ladder rungs
+read as escalation ("this must be hard") rather than convergence ("you're
+close"), because from her side the missing piece wasn't visible yet.
 
 **Python, in passing:** a comprehension (`[list(l.strip()) for l in f]`)
 reads better than `map` unless you already have a named function to apply
