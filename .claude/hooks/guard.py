@@ -59,9 +59,39 @@ WRITEY = re.compile(r"(>|\btee\b|\bsed\s+-i|\bcp\b|\bmv\b|\brm\b|\btruncate\b|\b
 HER_PATH = re.compile(r"(days/[^\s'\"]*\.py|toolbox/)")
 
 
+HEREDOC = re.compile(r"<<(-?)\s*(['\"]?)([A-Za-z_][A-Za-z0-9_]*)\2")
+INTERP = re.compile(r"\b(python[0-9.]*|sh|bash|zsh|dash|perl|ruby|node|env|xargs|eval|source)\b")
+
+
+def strip_data_heredocs(cmd):
+    """Drop heredoc bodies that are only data (e.g. `cat > file <<EOF`), so prose that
+    mentions days/... or toolbox/ inside them can't trip the heuristic. The line that
+    opens the heredoc (holding any redirect target) is kept, and so is any body fed to
+    an interpreter, since that body is code that could write her files."""
+    lines, out, i = cmd.split("\n"), [], 0
+    while i < len(lines):
+        line = lines[i]
+        out.append(line)
+        i += 1
+        opens = HEREDOC.findall(line)
+        if not opens:
+            continue
+        keep = bool(INTERP.search(line))
+        for dash, _q, delim in opens:  # several heredocs on one line run in order
+            while i < len(lines):
+                body = lines[i]
+                i += 1
+                if (body.lstrip("\t") if dash else body) == delim:
+                    break
+                if keep:
+                    out.append(body)
+    return "\n".join(out)
+
+
 def check_bash(cmd, data):
     if ".aoc/state" in cmd or ".aoc/log" in cmd or "state.json" in cmd or "log.jsonl" in cmd:
         deny("state and log files change only via Acacia's /hint and /solve.", data)
+    cmd = strip_data_heredocs(cmd)
     if HER_PATH.search(cmd) and WRITEY.search(cmd):
         deny(HERS + " (Bash heuristic: her path + a write-like operation; reading is fine "
              "with cat/sed -n, running with python3 days/NN/x.py.)", data)

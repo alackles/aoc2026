@@ -16,6 +16,7 @@ seems broken.
 | `days/NN/*.py`, `toolbox/` | Acacia | **Never.** Not even a one-character fix. A hook blocks this. |
 | `days/NN/puzzle.md`, `input.txt` | fetched by `fetch.py` | No need to |
 | `days/NN/edge*.txt` | Claude, on request | Yes |
+| `days/NN/ex*.txt`, `examples.toml` | Claude, via `/examples` (copied from the puzzle text) | Yes, when she runs `/examples` |
 | `.aoc/state.json` | changed only by the hook, when she types `/hint` or `/solve` | **Never.** Blocked. |
 | `.aoc/private/D.P/` (e.g. `7.1`) | Claude's private solves | Only after `/solve` for that puzzle part |
 | `LEARNING.md` | Acacia decides the content | Only when she asks |
@@ -117,5 +118,7 @@ she asks is fine.
 
 `days/NN/puzzle.md` holds the puzzle text. Part 2 appears after she earns
 part 1's star and runs `./fetch.py NN` again. `days/NN/input.txt` is her
-input. She runs and submits everything herself. There's no runner, on
-purpose.
+input. She runs and submits everything herself. There's no runner for the
+real input, on purpose. `./check.py NN [part]` runs her code on the worked
+examples only (`days/NN/ex*.txt` + `examples.toml`, written by `/examples`);
+it's hers to run.

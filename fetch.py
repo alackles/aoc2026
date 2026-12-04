@@ -56,6 +56,10 @@ class ArticleText(HTMLParser):
             return
         if tag == "pre":
             self.pre = False
+            # a closing fence only counts on its own line; some <pre> blocks
+            # don't end in a newline
+            if not self.out[-1].endswith("\n"):
+                self.out.append("\n")
             self.out.append("```\n")
         elif tag == "code" and not self.pre:
             self.out.append("`")

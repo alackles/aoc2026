@@ -8,3 +8,6 @@ days/*/puzzle.md
 # machine-local Claude settings
 .claude/settings.local.json
 __pycache__/
+# worked examples copied from the puzzle text (/examples) are puzzle text too
+days/*/ex*.txt
+days/*/examples.toml
